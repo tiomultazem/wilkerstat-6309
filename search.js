@@ -73,6 +73,20 @@
                 'padding:6px 10px;border:1px solid #007bff;border-radius:0 4px 4px 0;' +
                 'background:#007bff;color:#fff;cursor:pointer;font-size:14px;line-height:1;';
 
+            var clearBtn = L.DomUtil.create('button', '', row);
+            clearBtn.innerHTML = '\u00d7';
+            clearBtn.title = 'Hapus pencarian';
+            clearBtn.style.cssText =
+                'padding:6px 8px;border:none;background:transparent;color:#999;' +
+                'cursor:pointer;font-size:18px;line-height:1;display:none;margin-left:2px;';
+            clearBtn.addEventListener('click', function () {
+                inp.value = '';
+                dd.style.display = 'none';
+                dd.innerHTML = '';
+                clearBtn.style.display = 'none';
+                resetHL();
+            });
+
             var dd = L.DomUtil.create('div', '', box);
             dd.style.cssText =
                 'position:absolute;left:6px;right:6px;top:100%;' +
@@ -83,6 +97,7 @@
             // Debounce live search
             var timer;
             inp.addEventListener('input', function () {
+                clearBtn.style.display = inp.value.length ? 'block' : 'none';
                 clearTimeout(timer);
                 timer = setTimeout(function () { liveSearch(inp.value.trim()); }, 250);
             });
