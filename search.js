@@ -1,7 +1,9 @@
 (function () {
-    var map = map_b5172ae46edd470b2ce166c0c004988e;
-    var slsGeoJson = geo_json_96b7bb089f8f544c54df7b74fb59f524;
-    var slsGroup = feature_group_482c57a4a12ea2bfdc2023acca8ae81e;
+    var w = window.WILKERSTAT || {};
+    var map = w.map || (typeof map_b5172ae46edd470b2ce166c0c004988e !== 'undefined' ? map_b5172ae46edd470b2ce166c0c004988e : null);
+    var slsGeoJson = w.slsGeoJson || (typeof geo_json_96b7bb089f8f544c54df7b74fb59f524 !== 'undefined' ? geo_json_96b7bb089f8f544c54df7b74fb59f524 : null);
+    var slsGroup = w.slsGroup || (typeof feature_group_482c57a4a12ea2bfdc2023acca8ae81e !== 'undefined' ? feature_group_482c57a4a12ea2bfdc2023acca8ae81e : null);
+    if (!map || !slsGeoJson || !slsGroup) return;
     var DESA_THRESHOLD = 3;
     var highlighted = [];
 
@@ -14,7 +16,8 @@
         var searchText = parts.filter(Boolean).join(' ').toUpperCase();
         var display = (p.nmdesa || '') + ' \u2013 ' + (p.nmsls || '') +
                       ' [' + (p.kdsubsls || '') + '] (' + (p.nmkec || '') + ')';
-        index.push({ text: searchText, display: display, layer: layer });
+        var desaKey = ((p.nmkec || '') + '|' + (p.nmdesa || '')).toUpperCase();
+        index.push({ text: searchText, display: display, desa: desaKey, layer: layer });
     });
 
     // --- Helpers ---
@@ -36,7 +39,9 @@
             if (l.bringToFront) l.bringToFront();
             highlighted.push(l);
         });
-        map.fitBounds(b, { padding: [50, 50], maxZoom: 17 });
+        if (b.isValid()) {
+            map.fitBounds(b, { padding: [50, 50], maxZoom: 17 });
+        }
     }
 
     function find(q) {
