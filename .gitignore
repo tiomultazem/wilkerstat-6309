@@ -3,3 +3,4 @@ split_html.py
 .ipynb_checkpoints/
 *.ipynb
 *.txt
+ignored/
